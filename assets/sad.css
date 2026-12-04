@@ -167,7 +167,8 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .listen-backdrop { position: fixed; inset: -10%; background-size: cover; background-position: center; filter: blur(40px) brightness(0.5); z-index: -1; }
 .listen { background: transparent; min-height: 100svh; }
 .listen .nav, .listen .footer { background: transparent; border-color: transparent; }
-.listen .nav { background: rgba(0,0,0,0.3); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.listen .nav { position: fixed; left: 0; right: 0; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+.listen main { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 5.5rem 0; }
 .listen-card { background: rgba(0,0,0,0.55); border: 1px solid var(--border); width: calc(100% - 2rem); margin-top: 2rem; margin-bottom: 2rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
 
 /* PROSE (PRIVACY) */
@@ -205,8 +206,9 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .rc-meta { gap: 1rem; }
   .dsp-links { gap: 0.5rem; }
   .listen .nav { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .listen-card { margin-top: 0.75rem; margin-bottom: 0.75rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
-  .listen-cover { width: clamp(120px, calc(100svh - 460px), 100%); margin-bottom: 1.25rem; }
+  .listen main { padding: 3.5rem 0; }
+  .listen-card { margin-top: 0; margin-bottom: 0; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .listen-cover { width: clamp(120px, calc(100svh - 445px), 100%); margin-bottom: 1.25rem; }
   .listen .track-eyebrow { margin-bottom: 0.75rem; }
   .listen-links { margin-top: 1.25rem; }
   .listen-link { padding-top: 0.85rem; padding-bottom: 0.85rem; }
