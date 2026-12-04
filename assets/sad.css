@@ -207,7 +207,7 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .dsp-links { gap: 0.5rem; }
   .listen .nav { padding-top: 0.75rem; padding-bottom: 0.75rem; }
   .listen main { padding: 5rem 0 1.5rem; }
-  .listen-card { width: calc(100% - 3rem); margin-top: 0; margin-bottom: 0; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .listen-card { width: calc(100% - 4.5rem); margin-top: 0; margin-bottom: 0; padding-top: 1.25rem; padding-bottom: 1.25rem; }
   .listen-cover { width: clamp(120px, calc(100svh - 475px), 100%); margin-bottom: 1.25rem; }
   .listen .track-eyebrow { margin-bottom: 0.75rem; }
   .listen-links { margin-top: 1.25rem; }
