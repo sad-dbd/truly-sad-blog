@@ -207,10 +207,10 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .dsp-links { gap: 0.5rem; }
   .listen .nav { padding-top: 0.75rem; padding-bottom: 0.75rem; }
   .listen main { padding: 5rem 0 1.5rem; }
-  .listen-card { width: calc(100% - 3rem); margin-top: 0; margin-bottom: 0; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .listen-card { width: calc(100% - 3rem); margin-top: 0; margin-bottom: 0; padding-top: 1.25rem; padding-bottom: 1.25rem; }
   .listen-cover { width: clamp(120px, calc(100svh - 475px), 100%); margin-bottom: 1.25rem; }
   .listen .track-eyebrow { margin-bottom: 0.75rem; }
   .listen-links { margin-top: 1.25rem; }
-  .listen-link { padding-top: 0.85rem; padding-bottom: 0.85rem; }
-  .listen .footer { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 1rem 1.25rem; }
+  .listen-link { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .listen .footer { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.75rem 1.25rem; }
 }
