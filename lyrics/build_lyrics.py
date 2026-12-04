@@ -51,7 +51,16 @@ SCRIPT = '''\
   function closeMenu(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobile-menu').classList.remove('open');}
 </script>'''
 
-def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html):
+DSP_TRACKING = '''
+<script>
+  document.querySelectorAll('.dsp-link[data-platform]').forEach(function(a){
+    a.addEventListener('click', function(){
+      gtag('event', 'dsp_click', {platform: a.dataset.platform, release: a.dataset.release, transport_type: 'beacon'});
+    });
+  });
+</script>'''
+
+def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release):
     t = html.escape(title)
     gtag = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EV2ME4P7XY');"
     return f'''<!DOCTYPE html>
@@ -79,9 +88,9 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
     <div class="track-credits">Produced by {html.escape(producer)}</div>
     <div class="lyrics-dsp-section">
       <div class="dsp-links">
-        <a class="dsp-link" href="{apple}" target="_blank" rel="noopener">Apple Music</a>
-        <a class="dsp-link" href="{spotify_url}" target="_blank" rel="noopener">Spotify</a>
-        <a class="dsp-link" href="{youtube}" target="_blank" rel="noopener">Youtube Music</a>
+        <a class="dsp-link" href="{apple}" target="_blank" rel="noopener" data-platform="Apple Music" data-release="{release}">Apple Music</a>
+        <a class="dsp-link" href="{spotify_url}" target="_blank" rel="noopener" data-platform="Spotify" data-release="{release}">Spotify</a>
+        <a class="dsp-link" href="{youtube}" target="_blank" rel="noopener" data-platform="YouTube Music" data-release="{release}">Youtube Music</a>
       </div>
     </div>
     <div class="lyrics-body">{lyrics_html}</div>
@@ -92,7 +101,7 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
     width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy"></iframe>
 </div>
-{FOOTER}{SCRIPT}</body></html>'''
+{FOOTER}{SCRIPT}{DSP_TRACKING}</body></html>'''
 
 TRACKS = [
     dict(slug='anon',          title='ANON',           date='30 Apr 2025', producer='Eliezer Apfel',
@@ -130,20 +139,21 @@ TRACKS = [
          spotify_url='https://open.spotify.com/album/3hVhExInvfNSkEo9ezOSsq?si=ISF3ClcPQaW6oba2GFgIyA',
          spotify_id='3hVhExInvfNSkEo9ezOSsq',
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_nYbVmqTYMdK_EiVigg9khaC9ZphlQp31g&si=aLBfmXzC4QC9SEoR',
-         file='01_sad_lo_lyrics.txt'),
+         file='01_sad_lo_lyrics.txt', release='lo-doomed-faded'),
     dict(slug='where-do-we-go', title='where do we go', date='31 Dec 2025', producer='Eliezer Apfel',
          apple='https://music.apple.com/nz/album/lo-doomed-faded/1857636519',
          spotify_url='https://open.spotify.com/album/3hVhExInvfNSkEo9ezOSsq?si=ISF3ClcPQaW6oba2GFgIyA',
          spotify_id='3hVhExInvfNSkEo9ezOSsq',
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_nYbVmqTYMdK_EiVigg9khaC9ZphlQp31g&si=aLBfmXzC4QC9SEoR',
-         file='07_sad_where_do_we_go_lyrics.txt'),
+         file='07_sad_where_do_we_go_lyrics.txt', release='lo-doomed-faded'),
 ]
 
 for t in TRACKS:
     lyrics_text = open(os.path.join(INPUT, t['file'])).read()
     lyrics_html = to_html(lyrics_text)
     html_out = page(t['slug'], t['title'], t['date'], t['producer'], t['apple'],
-                    t['spotify_url'], t['youtube'], t['spotify_id'], lyrics_html)
+                    t['spotify_url'], t['youtube'], t['spotify_id'], lyrics_html,
+                    t.get('release', t['slug']))
     out_dir = os.path.join(BASE, t['slug'])
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, 'index.html')
