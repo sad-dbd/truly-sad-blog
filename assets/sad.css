@@ -165,8 +165,9 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .listen-cta { color: var(--dim); font-size: 0.6rem; transition: color var(--ease); }
 .listen-link:hover .listen-cta { color: var(--bg); }
 .listen-backdrop { position: fixed; inset: -10%; background-size: cover; background-position: center; filter: blur(40px) brightness(0.5); z-index: -1; }
-.listen { background: transparent; }
+.listen { background: transparent; min-height: 100svh; }
 .listen .nav, .listen .footer { background: transparent; border-color: transparent; }
+.listen .nav { background: rgba(0,0,0,0.3); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .listen-card { background: rgba(0,0,0,0.55); border: 1px solid var(--border); width: calc(100% - 2rem); margin-top: 2rem; margin-bottom: 2rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
 
 /* PROSE (PRIVACY) */
@@ -203,4 +204,11 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .tab-bar { padding: 0 1.25rem; }
   .rc-meta { gap: 1rem; }
   .dsp-links { gap: 0.5rem; }
+  .listen .nav { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .listen-card { margin-top: 0.75rem; margin-bottom: 0.75rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .listen-cover { width: clamp(120px, calc(100svh - 460px), 100%); margin-bottom: 1.25rem; }
+  .listen .track-eyebrow { margin-bottom: 0.75rem; }
+  .listen-links { margin-top: 1.25rem; }
+  .listen-link { padding-top: 0.85rem; padding-bottom: 0.85rem; }
+  .listen .footer { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 1rem 1.25rem; }
 }
