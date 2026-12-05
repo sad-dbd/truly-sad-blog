@@ -4,7 +4,7 @@ import os, html
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 GA_ID = 'G-EV2ME4P7XY'
-PIXEL_ID = '1378818380537507'
+PIXEL_ID = '664176066024167'
 
 def page(slug, title, kind, date, cover, links):
     t = html.escape(title)
