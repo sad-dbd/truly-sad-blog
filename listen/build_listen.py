@@ -6,8 +6,14 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 GA_ID = 'G-EV2ME4P7XY'
 PIXEL_ID = '664176066024167'
 
-def page(slug, title, kind, date, cover, links):
+def page(slug, title, kind, date, cover, links, artist='S.AD'):
     t = html.escape(title)
+    by = html.escape(artist)
+    # Features: the credit line fills the eyebrow on its own (kind/date would wrap to a
+    # third line), and listen-feature shrinks the cover to make room for the extra line.
+    is_feature = artist != 'S.AD'
+    eyebrow = by if is_feature else f'{by} · {html.escape(kind)} · {html.escape(date)}'
+    feature = ' listen-feature' if is_feature else ''
     buttons = '\n'.join(
         f'      <a class="listen-link" href="{html.escape(url)}" data-platform="{html.escape(name)}">'
         f'<span>{html.escape(name)}</span><span class="listen-cta">Play →</span></a>'
@@ -19,7 +25,7 @@ def page(slug, title, kind, date, cover, links):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{t} - S.AD</title>
-  <meta name="description" content="Listen to {t} by S.AD.">
+  <meta name="description" content="Listen to {t} by {by}.">
   <link rel="canonical" href="https://trulysad.com/listen/{slug}/">
   <meta property="og:title" content="{t} - S.AD">
   <meta property="og:image" content="https://trulysad.com{cover}">
@@ -41,14 +47,14 @@ def page(slug, title, kind, date, cover, links):
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/sad.css">
 </head>
-<body class="listen"><nav class="nav">
+<body class="listen{feature}"><nav class="nav">
   <a class="wordmark" href="/">:(</a>
 </nav>
 <main>
   <div class="listen-backdrop" style="background-image:url('{cover}')"></div>
   <div class="listen-wrap listen-card fade-in">
     <img class="listen-cover" src="{cover}" alt="{t} cover art" width="400" height="400">
-    <div class="track-eyebrow">S.AD · {html.escape(kind)} · {html.escape(date)}</div>
+    <div class="track-eyebrow">{eyebrow}</div>
     <div class="track-title">{t}</div>
     <div class="listen-links">
 {buttons}
@@ -82,6 +88,10 @@ RELEASES = [
              ('Apple Music', 'https://music.apple.com/nz/album/anon-single/1810484215'),
              ('YouTube Music', 'https://music.youtube.com/watch?v=SEr16YUh2B8'),
          ]),
+    dict(slug='the-bad-guy', title='THE BAD GUY', kind='Single', date='10 Dec 2026',
+         artist='Eliezer × Tony Montana × S.AD × Sarcast × Eyvre',
+         cover='/assets/sad_the_bad_guy_cover_400x400.webp',
+         links=[]),
 ]
 
 for r in RELEASES:

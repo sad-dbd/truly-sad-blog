@@ -168,6 +168,9 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .listen { background: transparent; min-height: 100svh; }
 .listen .nav, .listen .footer { background: transparent; border-color: transparent; }
 .listen .nav { position: fixed; left: 0; right: 0; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+.listen .track-eyebrow { text-wrap: balance; }
+.listen .track-title { font-size: clamp(40px, 7vw, 56px); }
+.listen-feature .listen-cover { width: clamp(160px, calc(100svh - 625px), 100%); }
 .listen main { display: flex; flex-direction: column; justify-content: center; padding-top: 3.5rem; }
 .listen-card { background: rgba(0,0,0,0.55); border: 1px solid var(--border); width: calc(100% - 2rem); margin-top: 2rem; margin-bottom: 2rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
 
@@ -211,6 +214,8 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
   .listen-cover { width: 100%; max-width: none; margin-bottom: 1rem; }
   .listen .track-title { font-size: 34px; }
   .listen .track-eyebrow { margin-bottom: 0.75rem; }
+  .listen-feature .listen-card { width: clamp(260px, calc(100svh - 400px), calc(100% - 3rem)); }
+  .listen-feature .listen-cover { width: 100%; }
   .listen-links { margin-top: 1rem; }
   .listen-link { padding-top: 0.65rem; padding-bottom: 0.65rem; }
   .listen .footer { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.75rem 1.25rem; }
