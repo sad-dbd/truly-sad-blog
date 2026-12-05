@@ -5,6 +5,7 @@ import os, html
 BASE = os.path.dirname(os.path.abspath(__file__))
 GA_ID = 'G-EV2ME4P7XY'
 PIXEL_ID = '664176066024167'
+PLATFORMS = ['Spotify', 'Apple Music', 'YouTube Music']
 
 def page(slug, title, kind, date, cover, links, artist='S.AD'):
     t = html.escape(title)
@@ -18,6 +19,9 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
         f'      <a class="listen-link" href="{html.escape(url)}" data-platform="{html.escape(name)}">'
         f'<span>{html.escape(name)}</span><span class="listen-cta">Play →</span></a>'
         for name, url in links
+    ) or '\n'.join(
+        f'      <div class="listen-link listen-soon"><span>{name}</span><span class="listen-cta">Soon</span></div>'
+        for name in PLATFORMS
     )
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -66,7 +70,7 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
   <div class="footer-links"><a class="footer-link" href="/privacy/">Privacy</a></div>
 </footer>
 <script>
-  document.querySelectorAll('.listen-link').forEach(function(a){{
+  document.querySelectorAll('a.listen-link').forEach(function(a){{
     a.addEventListener('click', function(e){{
       e.preventDefault();
       var url = a.href, done = false;

@@ -36,7 +36,9 @@
     <div class="track-eyebrow">Eliezer × Tony Montana × S.AD × Sarcast × Eyvre</div>
     <div class="track-title">THE BAD GUY</div>
     <div class="listen-links">
-
+      <div class="listen-link listen-soon"><span>Spotify</span><span class="listen-cta">Soon</span></div>
+      <div class="listen-link listen-soon"><span>Apple Music</span><span class="listen-cta">Soon</span></div>
+      <div class="listen-link listen-soon"><span>YouTube Music</span><span class="listen-cta">Soon</span></div>
     </div>
   </div>
 </main>
@@ -45,7 +47,7 @@
   <div class="footer-links"><a class="footer-link" href="/privacy/">Privacy</a></div>
 </footer>
 <script>
-  document.querySelectorAll('.listen-link').forEach(function(a){
+  document.querySelectorAll('a.listen-link').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
       var url = a.href, done = false;
