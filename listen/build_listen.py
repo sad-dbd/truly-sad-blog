@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate ad landing pages at /listen/{slug}/ from RELEASES below."""
-import os, html
+import os, html, hashlib
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 GA_ID = 'G-EV2ME4P7XY'
 PIXEL_ID = '664176066024167'
+# Cache-bust the stylesheet: in-app browsers (Instagram) hold on to old CSS.
+CSS_VERSION = hashlib.md5(open(os.path.join(BASE, '..', 'assets', 'sad.css'), 'rb').read()).hexdigest()[:8]
 PLATFORMS = ['Spotify', 'Apple Music', 'YouTube Music']
 # Monochrome platform icons (Simple Icons, CC0), 24x24 viewBox.
 ICONS = {
@@ -14,7 +16,7 @@ ICONS = {
 }
 
 def icon(name):
-    return f'<svg class="listen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
+    return f'<svg class="listen-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
 
 def page(slug, title, kind, date, cover, links, artist='S.AD'):
     t = html.escape(title)
@@ -58,7 +60,7 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/sad.css">
+  <link rel="stylesheet" href="/assets/sad.css?v={CSS_VERSION}">
 </head>
 <body class="listen{feature}"><nav class="nav">
   <a class="wordmark" href="/">:(</a>
