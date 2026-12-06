@@ -164,13 +164,15 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .listen-link:hover { background: var(--white); color: var(--bg); border-color: var(--white); }
 .listen-cta { color: var(--dim); font-size: 0.6rem; transition: color var(--ease); }
 .listen-link:hover .listen-cta { color: var(--bg); }
+.listen-link > span:first-child { display: flex; align-items: center; gap: 0.75rem; }
+.listen-icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .listen-soon { pointer-events: none; opacity: 0.5; }
 .listen-backdrop { position: fixed; inset: -10%; background-size: cover; background-position: center; filter: blur(40px) brightness(0.5); z-index: -1; }
 .listen { background: transparent; min-height: 100svh; }
 html:has(.listen) { background: var(--bg); }
 .listen .nav, .listen .footer { background: transparent; border-color: transparent; }
 .listen .nav { position: fixed; left: 0; right: 0; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-.listen .track-eyebrow { text-wrap: balance; }
+.listen .track-eyebrow { text-wrap: balance; color: var(--dim); }
 .listen .track-title { font-size: clamp(40px, 7vw, 56px); }
 .listen-feature .listen-cover { width: clamp(160px, calc(100svh - 625px), 100%); }
 .listen main { display: flex; flex-direction: column; justify-content: center; padding-top: 3.5rem; }
@@ -212,14 +214,17 @@ html:has(.listen) { background: var(--bg); }
   .dsp-links { gap: 0.5rem; }
   .listen .nav { padding-top: 0.75rem; padding-bottom: 0.75rem; }
   .listen main { padding: 4.5rem 0 1rem; }
-  .listen-card { width: clamp(260px, calc(100svh - 378px), calc(100% - 3rem)); margin-top: 0; margin-bottom: 0; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .listen-card { width: clamp(260px, calc(100svh - 395px), calc(100% - 3rem)); margin-top: 0; margin-bottom: 0; padding-top: 1.25rem; padding-bottom: 1.25rem; }
   .listen-backdrop { inset: -150px; }
   .listen-cover { width: 100%; max-width: none; margin-bottom: 1rem; }
   .listen .track-title { font-size: 34px; }
   .listen .track-eyebrow { margin-bottom: 0.75rem; }
-  .listen-feature .listen-card { width: clamp(260px, calc(100svh - 400px), calc(100% - 3rem)); }
+  .listen-feature .listen-card { width: clamp(260px, calc(100svh - 417px), calc(100% - 3rem)); }
   .listen-feature .listen-cover { width: 100%; }
   .listen-links { margin-top: 1rem; }
-  .listen-link { padding-top: 0.65rem; padding-bottom: 0.65rem; }
+  .listen-link { padding: 0.8rem 1rem; }
+  .listen-link span { white-space: nowrap; }
+  .listen-link > span:first-child { gap: 0.6rem; }
+  .listen-icon { width: 16px; height: 16px; }
   .listen .footer { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.75rem 1.25rem; }
 }
