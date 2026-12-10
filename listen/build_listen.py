@@ -106,7 +106,11 @@ RELEASES = [
     dict(slug='the-bad-guy', title='THE BAD GUY', kind='Single', date='10 Dec 2026',
          artist='Eliezer × Tony Montana × S.AD × Sarcast × Eyvre',
          cover='/assets/sad_the_bad_guy_cover_400x400.webp',
-         links=[]),
+         links=[
+             ('Spotify', 'https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk'),
+             ('Apple Music', 'https://music.apple.com/nz/album/the-bad-guy-feat-s-ad/6842074680?i=6842074681'),
+             ('YouTube Music', 'https://music.youtube.com/playlist?list=OLAK5uy_kbTKiozhX1pvRzAWPLO0DXuD9zpOY-62w'),
+         ]),
 ]
 
 for r in RELEASES:
