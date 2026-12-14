@@ -1,0 +1,17 @@
+# Relays DSP clicks from /listen/ pages to the Meta Conversions API.
+# Secrets (set with `wrangler secret put`, never committed):
+#   PIXEL_ID, ACCESS_TOKEN, and optionally TEST_EVENT_CODE
+name = "sad-capi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+API_VERSION = "v27.0"
+# Release slugs accepted from /listen/ pages: keep in step with RELEASES in
+# listen/build_listen.py, then redeploy.
+RELEASES = "anon,the-bad-guy"
+
+# Keep Worker logs (status codes and rejection reasons only) in the dashboard.
+[observability]
+enabled = true

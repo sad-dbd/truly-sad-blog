@@ -5,6 +5,9 @@ import os, html, hashlib
 BASE = os.path.dirname(os.path.abspath(__file__))
 GA_ID = 'G-EV2ME4P7XY'
 PIXEL_ID = '664176066024167'
+# Cloudflare Worker that relays DSP clicks to the Meta Conversions API (see /worker).
+# Empty = no server-side event; the pixel and GA4 still fire.
+WORKER_URL = 'https://sad-capi.round-wood-3b4a.workers.dev'
 # Cache-bust the stylesheet: in-app browsers (Instagram) hold on to old CSS.
 CSS_VERSION = hashlib.md5(open(os.path.join(BASE, '..', 'assets', 'sad.css'), 'rb').read()).hexdigest()[:8]
 PLATFORMS = ['Spotify', 'Apple Music', 'YouTube Music']
@@ -27,13 +30,17 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
     eyebrow = by if is_feature else f'{by} · {html.escape(kind)} · {html.escape(date)}'
     feature = ' listen-feature' if is_feature else ''
     buttons = '\n'.join(
-        f'      <a class="listen-link" href="{html.escape(url)}" data-platform="{html.escape(name)}">'
+        f'      <a class="listen-link" href="{html.escape(url)}" data-platform="{html.escape(name)}" data-source="button">'
         f'<span>{icon(name)}{html.escape(name)}</span><span class="listen-cta">Play →</span></a>'
         for name, url in links
     ) or '\n'.join(
         f'      <div class="listen-link listen-soon"><span>{icon(name)}{name}</span><span class="listen-cta">Soon</span></div>'
         for name in PLATFORMS
     )
+    img = f'<img class="listen-cover" src="{cover}" alt="{t} cover art" width="400" height="400">'
+    spotify = dict(links).get('Spotify')
+    if spotify:
+        img = f'<a href="{html.escape(spotify)}" data-platform="Spotify" data-source="cover">{img}</a>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,7 +75,7 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
 <main>
   <div class="listen-backdrop" style="background-image:url('{cover}')"></div>
   <div class="listen-wrap listen-card fade-in">
-    <img class="listen-cover" src="{cover}" alt="{t} cover art" width="400" height="400">
+    {img}
     <div class="track-eyebrow">{eyebrow}</div>
     <div class="track-title">{t}</div>
     <div class="listen-links">
@@ -81,15 +88,34 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
   <div class="footer-links"><a class="footer-link" href="/privacy/">Privacy</a></div>
 </footer>
 <script>
-  document.querySelectorAll('a.listen-link').forEach(function(a){{
+  var WORKER_URL = '{WORKER_URL}';
+  function cookie(name){{
+    var m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : undefined;
+  }}
+  // One tracking path for every DSP click: the pixel and the Conversions API share an
+  // event ID so Meta deduplicates them; GA4 gets the same parameters.
+  function track(platform, source, url){{
+    var done = false;
+    function go(){{ if(!done){{ done = true; window.location.href = url; }} }}
+    var p = {{platform: platform, source: source, release: '{slug}'}};
+    var id = crypto.randomUUID();
+    if (window.fbq) fbq('trackCustom', 'DSPClick', p, {{eventID: id}});
+    if (WORKER_URL && navigator.sendBeacon) {{
+      navigator.sendBeacon(WORKER_URL, JSON.stringify(Object.assign({{
+        event_name: 'DSPClick', event_id: id, event_source_url: window.location.href,
+        fbp: cookie('_fbp'), fbc: cookie('_fbc')
+      }}, p)));
+    }}
+    gtag('event', 'dsp_click', Object.assign({{event_callback: go, transport_type: 'beacon'}}, p));
+    setTimeout(go, 400);
+  }}
+  document.querySelectorAll('a[data-source]').forEach(function(a){{
     a.addEventListener('click', function(e){{
+      // Browsers without randomUUID (pre-2022) follow the link untracked.
+      if (!window.crypto || !crypto.randomUUID) return;
       e.preventDefault();
-      var url = a.href, done = false;
-      function go(){{ if(!done){{ done = true; window.location.href = url; }} }}
-      var p = {{platform: a.dataset.platform, release: '{slug}'}};
-      if (window.fbq) fbq('trackCustom', 'DSPClick', p);
-      gtag('event', 'dsp_click', Object.assign({{event_callback: go, transport_type: 'beacon'}}, p));
-      setTimeout(go, 400);
+      track(a.dataset.platform, a.dataset.source, a.href);
     }});
   }});
 </script>
