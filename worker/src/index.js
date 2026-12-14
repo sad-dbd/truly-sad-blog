@@ -73,6 +73,16 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return reject(405, 'method', { ...headers, Allow: 'POST, OPTIONS' });
 
+    // Fails open: if the limiter itself errors, the click is still forwarded.
+    if (env.LIMITER) {
+      try {
+        const { success } = await env.LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+        if (!success) return reject(429, 'rate limit', headers);
+      } catch (e) {
+        console.log(`limiter error: ${e.message}`);
+      }
+    }
+
     const length = Number(request.headers.get('Content-Length') || 0);
     if (length > MAX_BODY) return reject(400, 'content-length', headers);
     const text = await request.text();

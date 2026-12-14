@@ -12,6 +12,18 @@ API_VERSION = "v27.0"
 # listen/build_listen.py, then redeploy.
 RELEASES = "anon,the-bad-guy"
 
+# Per-IP limit on requests, to slow down anyone replaying fake clicks. Generous
+# because mobile networks put many people behind one IP; a limited click still
+# reaches Meta through the browser pixel. Counts are per Cloudflare location and
+# approximate. namespace_id is any number unique within the account.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
 # Keep Worker logs (status codes and rejection reasons only) in the dashboard.
 [observability]
 enabled = true
