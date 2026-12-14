@@ -8,9 +8,6 @@ workers_dev = true
 
 [vars]
 API_VERSION = "v27.0"
-# Release slugs accepted from /listen/ pages: keep in step with RELEASES in
-# listen/build_listen.py, then redeploy.
-RELEASES = "anon,the-bad-guy"
 
 # Per-IP limit on requests, to slow down anyone replaying fake clicks. Generous
 # because mobile networks put many people behind one IP; a limited click still

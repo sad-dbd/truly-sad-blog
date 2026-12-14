@@ -8,6 +8,10 @@ const EVENT_NAME = 'DSPClick';
 const PLATFORMS = ['Spotify', 'Apple Music', 'YouTube Music'];
 const SOURCES = ['button', 'cover'];
 const MAX_BODY = 2048;
+// A /listen/ page path, trailing slash optional; the slug is checked separately.
+const LISTEN_PATH = /^\/listen\/([^/]+)\/?$/;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_SLUG = 64;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // _fbp / _fbc look like fb.<subdomain index>.<timestamp>.<value>
 const FB_COOKIE = /^fb\.\d\.\d+\.[\w.-]{1,400}$/;
@@ -28,18 +32,21 @@ function reject(status, reason, headers = {}) {
 }
 
 // Returns a failure reason, or null if the payload is valid.
-function invalid(body, releases) {
+function invalid(body) {
   if (body === null || typeof body !== 'object' || Array.isArray(body)) return 'body not an object';
   if (body.event_name !== EVENT_NAME) return 'event_name';
   if (!PLATFORMS.includes(body.platform)) return 'platform';
   if (!SOURCES.includes(body.source)) return 'source';
-  if (!releases.includes(body.release)) return 'release';
   if (typeof body.event_id !== 'string' || !UUID.test(body.event_id)) return 'event_id';
   if (typeof body.event_source_url !== 'string') return 'event_source_url';
   let url;
   try { url = new URL(body.event_source_url); } catch { return 'event_source_url unparseable'; }
   if (url.protocol !== 'https:' || !ALLOWED_HOSTS.includes(url.hostname)) return 'event_source_url host';
-  if (!url.pathname.includes('/listen/')) return 'event_source_url path';
+  const match = url.pathname.match(LISTEN_PATH);
+  if (!match) return 'event_source_url path';
+  const slug = match[1];
+  if (slug.length > MAX_SLUG || !SLUG.test(slug)) return 'bad_slug';
+  if (body.release !== slug) return 'release_mismatch';
   return null;
 }
 
@@ -90,8 +97,7 @@ export default {
 
     let body;
     try { body = JSON.parse(text); } catch { return reject(400, 'json', headers); }
-    const releases = (env.RELEASES || '').split(',').map((s) => s.trim()).filter(Boolean);
-    const reason = invalid(body, releases);
+    const reason = invalid(body);
     if (reason) return reject(400, reason, headers);
 
     const user_data = {
