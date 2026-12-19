@@ -130,7 +130,7 @@ RELEASES = [
              ('YouTube Music', 'https://music.youtube.com/watch?v=SEr16YUh2B8'),
          ]),
     dict(slug='the-bad-guy', title='THE BAD GUY', kind='Single', date='10 Dec 2026',
-         artist='Eliezer × Tony Montana × S.AD × Sarcast × Eyvre',
+         artist='Eliezer × Tony Montana × S.AD × SarCa$t × Eyvre',
          cover='/assets/sad_the_bad_guy_cover_400x400.webp',
          links=[
              ('Spotify', 'https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk'),

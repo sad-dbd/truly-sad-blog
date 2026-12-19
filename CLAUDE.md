@@ -49,7 +49,7 @@ Artist site for S.AD — rapper based in Auckland, New Zealand. Released catalog
 - Morals (01 Oct 2025) — Single
 - Doomed (20 Dec 2025) — Single
 - Lo, Doomed & Faded (31 Dec 2025) — Album (7 tracks, 2 album-only)
-- THE BAD GUY (10 Dec 2026) — Feature (Eliezer × Tony Montana × S.AD × Sarcast × Eyvre); Features tab only, not on home page
+- THE BAD GUY (10 Dec 2026) — Feature (Eliezer × Tony Montana × S.AD × SarCa$t × Eyvre); Features tab only, not on home page
 
 ## Known issues to fix
 

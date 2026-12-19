@@ -146,7 +146,7 @@ TRACKS = [
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_nYbVmqTYMdK_EiVigg9khaC9ZphlQp31g&si=aLBfmXzC4QC9SEoR',
          file='07_sad_where_do_we_go_lyrics.txt', release='lo-doomed-faded'),
     dict(slug='the-bad-guy',   title='THE BAD GUY',     date='10 Dec 2026', producer='Eliezer Apfel',
-         artist='Eliezer × Tony Montana × S.AD × Sarcast × Eyvre',
+         artist='Eliezer × Tony Montana × S.AD × SarCa$t × Eyvre',
          apple='https://music.apple.com/nz/album/the-bad-guy-feat-s-ad/6842074680?i=6842074681',
          spotify_url='https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk',
          spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track',
