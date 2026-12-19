@@ -20,7 +20,6 @@ NAV = '''\
   <div class="nav-links">
     <a class="nav-link" href="/untitled/">Untitled</a>
     <a class="nav-link active" href="/releases/">Releases</a>
-    <a class="nav-link" href="/studios/">Studios</a>
     <a class="nav-link external" href="https://sadcollection.com" target="_blank" rel="noopener">Collections</a>
   </div>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -30,7 +29,6 @@ NAV = '''\
 <div class="mobile-menu" id="mobile-menu">
   <a class="nav-link" href="/untitled/">Untitled</a>
   <a class="nav-link" href="/releases/">Releases</a>
-  <a class="nav-link" href="/studios/">Studios</a>
   <a class="nav-link external" href="https://sadcollection.com" target="_blank" rel="noopener">Collections</a>
 </div>'''
 

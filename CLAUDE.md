@@ -16,7 +16,6 @@ Pages:
 - `/` — home with hero and recent releases
 - `/releases/` — full discography with tab-filtered views (All / Singles / Projects / Playlists)
 - `/untitled/` — notes/blog posts
-- `/studios/` — SAD Studios content
 - `/lyrics/{track}/` — per-track lyrics page with fixed Spotify player bar (generated)
 - `/404.html` — custom 404
 
@@ -57,5 +56,5 @@ Artist site for S.AD — rapper based in Auckland, New Zealand. Released catalog
 
 ## Assets
 
-All cover art in assets/ as WebP 400x400. Playlists and Studios artwork are JPG/PNG.
+All cover art in assets/ as WebP 400x400. Playlist artwork is JPG/PNG.
 robots.txt blocks all major AI training crawlers while allowing Googlebot.
