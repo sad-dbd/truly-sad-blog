@@ -58,7 +58,7 @@ DSP_TRACKING = '''
   });
 </script>'''
 
-def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release, artist='S.AD', embed='album'):
+def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release, artist='S.AD', embed='album', title_artist='S.AD'):
     t = html.escape(title)
     a = html.escape(artist)
     gtag = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EV2ME4P7XY');"
@@ -67,7 +67,7 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{t} Lyrics - S.AD</title>
+  <title>{t} Lyrics - {html.escape(title_artist)}</title>
   <meta name="description" content="Lyrics for {t} by {a}.">
   <link rel="canonical" href="https://trulysad.com/lyrics/{slug}/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text y='78' x='50' font-size='72' text-anchor='middle' fill='white' font-family='monospace'>:(</text></svg>">
@@ -149,7 +149,7 @@ TRACKS = [
          artist='Eliezer × Tony Montana × S.AD × SarCa$t × Eyvre',
          apple='https://music.apple.com/nz/album/the-bad-guy-feat-s-ad/6842074680?i=6842074681',
          spotify_url='https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk',
-         spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track',
+         spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track', title_artist='Eliezer',
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_kbTKiozhX1pvRzAWPLO0DXuD9zpOY-62w',
          file='sad_the_bad_guy_lyrics.txt'),
 ]
@@ -159,7 +159,8 @@ for t in TRACKS:
     lyrics_html = to_html(lyrics_text)
     html_out = page(t['slug'], t['title'], t['date'], t['producer'], t['apple'],
                     t['spotify_url'], t['youtube'], t['spotify_id'], lyrics_html,
-                    t.get('release', t['slug']), t.get('artist', 'S.AD'), t.get('embed', 'album'))
+                    t.get('release', t['slug']), t.get('artist', 'S.AD'), t.get('embed', 'album'),
+                    t.get('title_artist', 'S.AD'))
     out_dir = os.path.join(BASE, t['slug'])
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, 'index.html')
