@@ -98,6 +98,7 @@ button { font-family: inherit; cursor: pointer; background: none; border: none; 
 .rc-title { font-size: 1.05rem; font-weight: 500; color: var(--white); letter-spacing: -0.01em; }
 .rc-type { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; border: 1px solid var(--border-faint); padding: 0.2rem 0.5rem; margin-top: 0.25rem; display: inline-block; }
 .rc-year { font-family: var(--font-mono); font-size: 0.6rem; color: var(--dim); }
+.rc-credit { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.06em; color: var(--muted); margin-top: 0.5rem; }
 .rc-meta { display: flex; gap: 2rem; flex-wrap: wrap; }
 .rc-meta-item { font-family: var(--font-mono); font-size: 0.65rem; color: var(--dim); }
 .rc-meta-item span { display: block; font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.15rem; }
@@ -210,6 +211,7 @@ html:has(.listen) { background: var(--bg); }
   .lyrics-wrap { padding-bottom: 9rem; }
   .footer { padding: 1.25rem; flex-direction: column; gap: 1rem; align-items: flex-start; }
   .tab-bar { padding: 0 1.25rem; }
+  .tab { margin-right: 1rem; }
   .rc-meta { gap: 1rem; }
   .dsp-links { gap: 0.5rem; }
   .listen .nav { padding-top: 0.75rem; padding-bottom: 0.75rem; }

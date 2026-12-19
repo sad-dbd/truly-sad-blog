@@ -58,8 +58,9 @@ DSP_TRACKING = '''
   });
 </script>'''
 
-def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release):
+def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release, artist='S.AD', embed='album'):
     t = html.escape(title)
+    a = html.escape(artist)
     gtag = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EV2ME4P7XY');"
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -67,7 +68,7 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{t} Lyrics - S.AD</title>
-  <meta name="description" content="Lyrics for {t} by S.AD.">
+  <meta name="description" content="Lyrics for {t} by {a}.">
   <link rel="canonical" href="https://trulysad.com/lyrics/{slug}/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text y='78' x='50' font-size='72' text-anchor='middle' fill='white' font-family='monospace'>:(</text></svg>">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EV2ME4P7XY"></script>
@@ -81,7 +82,7 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
 <main>
   <div class="lyrics-wrap fade-in">
     <a class="back-link" href="/releases/">Back to Releases</a>
-    <div class="track-eyebrow">S.AD - {date}</div>
+    <div class="track-eyebrow">{a} - {date}</div>
     <div class="track-title">{t}</div>
     <div class="track-credits">Produced by {html.escape(producer)}</div>
     <div class="lyrics-dsp-section">
@@ -95,7 +96,7 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
   </div>
 </main>
 <div class="player-bar">
-  <iframe src="https://open.spotify.com/embed/album/{spotify_id}?utm_source=generator&theme=0"
+  <iframe src="https://open.spotify.com/embed/{embed}/{spotify_id}?utm_source=generator&theme=0"
     width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy"></iframe>
 </div>
@@ -144,6 +145,13 @@ TRACKS = [
          spotify_id='3hVhExInvfNSkEo9ezOSsq',
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_nYbVmqTYMdK_EiVigg9khaC9ZphlQp31g&si=aLBfmXzC4QC9SEoR',
          file='07_sad_where_do_we_go_lyrics.txt', release='lo-doomed-faded'),
+    dict(slug='the-bad-guy',   title='THE BAD GUY',     date='10 Dec 2026', producer='Eliezer Apfel',
+         artist='Eliezer × Tony Montana × S.AD × Sarcast × Eyvre',
+         apple='https://music.apple.com/nz/album/the-bad-guy-feat-s-ad/6842074680?i=6842074681',
+         spotify_url='https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk',
+         spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track',
+         youtube='https://music.youtube.com/playlist?list=OLAK5uy_kbTKiozhX1pvRzAWPLO0DXuD9zpOY-62w',
+         file='sad_the_bad_guy_lyrics.txt'),
 ]
 
 for t in TRACKS:
@@ -151,7 +159,7 @@ for t in TRACKS:
     lyrics_html = to_html(lyrics_text)
     html_out = page(t['slug'], t['title'], t['date'], t['producer'], t['apple'],
                     t['spotify_url'], t['youtube'], t['spotify_id'], lyrics_html,
-                    t.get('release', t['slug']))
+                    t.get('release', t['slug']), t.get('artist', 'S.AD'), t.get('embed', 'album'))
     out_dir = os.path.join(BASE, t['slug'])
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, 'index.html')
