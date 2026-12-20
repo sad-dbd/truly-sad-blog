@@ -149,7 +149,7 @@ TRACKS = [
          artist='Eliezer × Tony Montana × trulysad. × SarCa$t × Eyvre',
          apple='https://music.apple.com/nz/album/the-bad-guy-feat-s-ad/6842074680?i=6842074681',
          spotify_url='https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk',
-         spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track', title_artist='Eliezer',
+         spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track', title_artist='Eliezer × Tony Montana × trulysad. × SarCa$t × Eyvre',
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_kbTKiozhX1pvRzAWPLO0DXuD9zpOY-62w',
          file='sad_the_bad_guy_lyrics.txt'),
 ]
