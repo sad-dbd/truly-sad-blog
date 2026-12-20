@@ -58,7 +58,7 @@ DSP_TRACKING = '''
   });
 </script>'''
 
-def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release, artist='S.AD', embed='album', title_artist='S.AD'):
+def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, lyrics_html, release, artist='trulysad.', embed='album', title_artist='trulysad.'):
     t = html.escape(title)
     a = html.escape(artist)
     gtag = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EV2ME4P7XY');"
@@ -68,7 +68,7 @@ def page(slug, title, date, producer, apple, spotify_url, youtube, spotify_id, l
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{t} Lyrics - {html.escape(title_artist)}</title>
-  <meta name="description" content="Lyrics for {t} by {a}.">
+  <meta name="description" content="Lyrics for {t} by {a.rstrip('.')}.">
   <link rel="canonical" href="https://trulysad.com/lyrics/{slug}/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text y='78' x='50' font-size='72' text-anchor='middle' fill='white' font-family='monospace'>:(</text></svg>">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EV2ME4P7XY"></script>
@@ -146,7 +146,7 @@ TRACKS = [
          youtube='https://music.youtube.com/playlist?list=OLAK5uy_nYbVmqTYMdK_EiVigg9khaC9ZphlQp31g&si=aLBfmXzC4QC9SEoR',
          file='07_sad_where_do_we_go_lyrics.txt', release='lo-doomed-faded'),
     dict(slug='the-bad-guy',   title='THE BAD GUY',     date='10 Dec 2026', producer='Eliezer Apfel',
-         artist='Eliezer × Tony Montana × S.AD × SarCa$t × Eyvre',
+         artist='Eliezer × Tony Montana × trulysad. × SarCa$t × Eyvre',
          apple='https://music.apple.com/nz/album/the-bad-guy-feat-s-ad/6842074680?i=6842074681',
          spotify_url='https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk',
          spotify_id='5IXfU7Pf67aoCNFxl6IURk', embed='track', title_artist='Eliezer',
@@ -159,8 +159,8 @@ for t in TRACKS:
     lyrics_html = to_html(lyrics_text)
     html_out = page(t['slug'], t['title'], t['date'], t['producer'], t['apple'],
                     t['spotify_url'], t['youtube'], t['spotify_id'], lyrics_html,
-                    t.get('release', t['slug']), t.get('artist', 'S.AD'), t.get('embed', 'album'),
-                    t.get('title_artist', 'S.AD'))
+                    t.get('release', t['slug']), t.get('artist', 'trulysad.'), t.get('embed', 'album'),
+                    t.get('title_artist', 'trulysad.'))
     out_dir = os.path.join(BASE, t['slug'])
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, 'index.html')

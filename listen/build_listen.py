@@ -21,12 +21,12 @@ ICONS = {
 def icon(name):
     return f'<svg class="listen-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
 
-def page(slug, title, kind, date, cover, links, artist='S.AD'):
+def page(slug, title, kind, date, cover, links, artist='trulysad.'):
     t = html.escape(title)
     by = html.escape(artist)
     # Features: the credit line fills the eyebrow on its own (kind/date would wrap to a
     # third line), and listen-feature shrinks the cover to make room for the extra line.
-    is_feature = artist != 'S.AD'
+    is_feature = artist != 'trulysad.'
     eyebrow = by if is_feature else f'{by} · {html.escape(kind)} · {html.escape(date)}'
     feature = ' listen-feature' if is_feature else ''
     buttons = '\n'.join(
@@ -46,10 +46,10 @@ def page(slug, title, kind, date, cover, links, artist='S.AD'):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{t} - S.AD</title>
-  <meta name="description" content="Listen to {t} by {by}.">
+  <title>{t} - trulysad.</title>
+  <meta name="description" content="Listen to {t} by {by.rstrip('.')}.">
   <link rel="canonical" href="https://trulysad.com/listen/{slug}/">
-  <meta property="og:title" content="{t} - S.AD">
+  <meta property="og:title" content="{t} - trulysad.">
   <meta property="og:image" content="https://trulysad.com{cover}">
   <meta property="og:url" content="https://trulysad.com/listen/{slug}/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text y='78' x='50' font-size='72' text-anchor='middle' fill='white' font-family='monospace'>:(</text></svg>">
@@ -130,7 +130,7 @@ RELEASES = [
              ('YouTube Music', 'https://music.youtube.com/watch?v=SEr16YUh2B8'),
          ]),
     dict(slug='the-bad-guy', title='THE BAD GUY', kind='Single', date='10 Dec 2026',
-         artist='Eliezer × Tony Montana × S.AD × SarCa$t × Eyvre',
+         artist='Eliezer × Tony Montana × trulysad. × SarCa$t × Eyvre',
          cover='/assets/sad_the_bad_guy_cover_400x400.webp',
          links=[
              ('Spotify', 'https://open.spotify.com/track/5IXfU7Pf67aoCNFxl6IURk'),
